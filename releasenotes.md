@@ -9,6 +9,7 @@
 - Added executable system health check script (`scripts/health-check.sh`) with overlay mount filtering.
 - Added executable log analyzer script (`scripts/log-analyzer.sh`) for level counts, top IPs, and error summaries.
 - Added executable service watchdog script (`scripts/service-watchdog.sh`) with check-only default, `--restart` auto-recovery, and timestamped logging.
+- Added executable disk cleanup script (`scripts/disk-cleanup.sh`) with dry-run default, `--apply` journal/dnf cleanup, and optional `--docker` prune.
 
 ---
 
