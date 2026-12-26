@@ -1,0 +1,23 @@
+# Linux Core Commands Reference
+
+## Navigation & Files
+pwd                    # Print current working directory
+ls -la                 # List all files including hidden with permissions
+cd <dir>               # Change directory
+cp -r <src> <dst>      # Copy file or directory recursively
+mv <src> <dst>         # Move or rename file/directory
+rm -rf <path>          # Remove directory/file forcefully (use carefully)
+
+## System Health & Resources
+uptime                 # System uptime and load average
+free -h                # Memory (RAM & Swap) usage in human-readable format
+df -h                  # Disk usage per mounted filesystem
+du -sh <dir>           # Total size of a directory
+top / htop             # Live CPU and memory process viewer
+
+## Users & Permissions
+id                     # Current user, UID, GID, and groups
+chmod 755 <file>       # rwxr-xr-x (standard for executable scripts)
+chmod 644 <file>       # rw-r--r-- (standard for text/config files)
+chmod 400 <key.pem>    # r-------- (required for SSH private keys)
+chown user:group <f>   # Change file owner and group

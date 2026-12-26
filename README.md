@@ -5,6 +5,9 @@ Hands-on Linux administration, troubleshooting labs, and production-grade Shell/
 ## Repository Structure
 
 - `.github/` — Centralized configuration and reusable GitHub Actions workflows connected to `CentralGitHubWorkflow`.
+- `docs/` — Linux commands reference, notes, and troubleshooting checklists.
+- `labs/` — Level-wise hands-on Linux administration exercises.
+- `scripts/` — Production-grade Bash automation scripts.
 - `README.md` — Repository overview and structure.
 - `releasenotes.md` — Tracks updates, pipeline changes, and repository revisions over time. Release notes automatically published to `gh-pages`.
 
