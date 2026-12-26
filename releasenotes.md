@@ -1,5 +1,9 @@
 # LinuxShellLabs
 
+## 26 December 2026 (Update)
+- Updated `docs/linux-commands.txt` with a complete A-Z reference covering EC2 disk expansion, cleanup, systemd, cron, Docker, Docker Compose, Kubernetes, and Git/GH CLI commands.
+- Verified Kubernetes control-plane & worker node status and Launch Template EBS sizing plan.
+
 ## Release Notes
 
 **Date** - **26 December 2026**
