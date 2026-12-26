@@ -10,6 +10,7 @@
 - Added executable log analyzer script (`scripts/log-analyzer.sh`) for level counts, top IPs, and error summaries.
 - Added executable service watchdog script (`scripts/service-watchdog.sh`) with check-only default, `--restart` auto-recovery, and timestamped logging.
 - Added executable disk cleanup script (`scripts/disk-cleanup.sh`) with dry-run default, `--apply` journal/dnf cleanup, and optional `--docker` prune.
+- Added executable backup script (`scripts/backup.sh`) with timestamped `.tar.gz` archiving and retention rotation, and updated `docs/linux-commands.txt` with disk, service, and cron commands.
 
 ---
 
