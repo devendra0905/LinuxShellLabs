@@ -21,3 +21,18 @@ chmod 755 <file>       # rwxr-xr-x (standard for executable scripts)
 chmod 644 <file>       # rw-r--r-- (standard for text/config files)
 chmod 400 <key.pem>    # r-------- (required for SSH private keys)
 chown user:group <f>   # Change file owner and group
+
+--- Disk Expansion & Cleanup (EC2 / XFS) ---
+lsblk                                   # List block devices and partition sizes
+sudo growpart /dev/nvme0n1 1            # Expand partition 1 to fill disk
+df -Th /                                # Check root filesystem type (xfs/ext4)
+sudo xfs_growfs -d /                    # Grow XFS root filesystem online
+sudo resize2fs /dev/nvme0n1p1           # Grow ext4 root filesystem (if ext4)
+journalctl --vacuum-size=50M            # Trim systemd journal logs to 50MB
+dnf clean all                           # Clear DNF package cache
+
+--- Services & Cron Monitoring ---
+systemctl --failed                      # List failed systemd units
+systemctl list-units --type=service --state=running
+crontab -l                              # View current user's cron jobs
+crontab -e                              # Edit current user's cron jobs
