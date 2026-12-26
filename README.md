@@ -1,16 +1,12 @@
 # LinuxShellLabs
 
-Hands-on Linux administration, troubleshooting labs, and production-grade Shell/Bash scripting automation.
+## Release Notes
 
-## Repository Structure
+**Date** - **26 December 2026**
 
-- `.github/` — Centralized configuration and reusable GitHub Actions workflows connected to `CentralGitHubWorkflow`.
-- `README.md` — Repository overview and structure.
-- `releasenotes.md` — Tracks updates, pipeline changes, and repository revisions over time. Release notes automatically published to `gh-pages`.
-
-## Live Release Notes
-
-Deployed automatically via `devendra0905/CentralGitHubWorkflow`: 👉 [https://devendra0905.github.io/LinuxShellLabs/](https://devendra0905.github.io/LinuxShellLabs/)
+- Initialized repository with standardized template files and documentation.
+- Configured standard branches (`master`, `release`) and automated GitHub Pages deployment.
+- Pre-configured centralized, reusable GitHub Actions workflows connected to `CentralGitHubWorkflow`.
 
 ---
 
