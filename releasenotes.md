@@ -2,6 +2,13 @@
 
 # Release Notes
 
+**Date** - **28 December 2026**
+
+- Added Level 5 production troubleshooting, security auditing, and log-parsing cheat sheet (`grep`, `awk`, `sed`, `lsof`, `lastb`) to `docs/linux-commands.txt`.
+- Added `scripts/incident-triage.sh` for instant host incident snapshots covering load average, memory, disk usage, top CPU processes, deleted open files, and recent failed SSH attempts.
+
+---
+
 **Date** - **27 December 2026**
 
 - Migrated `.github/workflows/shellcheck.yaml` to call the centralized reusable workflow from `CentralGitHubWorkflow`.
