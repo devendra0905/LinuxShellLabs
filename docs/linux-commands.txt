@@ -61,3 +61,33 @@ kubectl apply -f <manifest.yaml>         # Create or update resources from a YAM
 kubectl delete -f <manifest.yaml>        # Delete resources defined in a YAML manifest
 kubectl rollout restart deploy <name>    # Trigger a rolling restart of a deployment
 kubectl get events --sort-by=.metadata.creationTimestamp  # View recent cluster events
+
+[10] NETWORKING & DEBUGGING
+--------------------------------------------------------------------------------
+ip a                                     # Show all network interfaces and IP addresses
+ss -tulnp                                # List listening TCP/UDP ports with process names
+curl -I <url>                            # Fetch only HTTP response headers from a URL
+ping -c 4 <host>                         # Test basic connectivity with 4 ICMP packets
+nc -zv <host> <port>                     # Check if a specific TCP port is open/reachable
+dig <domain> +short                      # Quick DNS lookup returning resolved IP(s)
+
+[11] LOG SEARCH, TEXT & ARCHIVES
+--------------------------------------------------------------------------------
+grep -rn "pattern" <dir>                 # Recursively search text with line numbers
+tail -n 50 -f <file>                     # View last 50 lines and stream new lines live
+find <dir> -type f -name "*.log"         # Find all .log files inside a directory
+tar -czf backup.tar.gz <dir>             # Create a compressed tar.gz archive
+tar -xzf backup.tar.gz -C <dest>         # Extract a tar.gz archive into destination folder
+which <cmd>                              # Show full executable path of a command
+ps aux | grep <name>                     # Find running processes matching a name
+
+[12] GIT & GITHUB CLI (PR WORKFLOW)
+--------------------------------------------------------------------------------
+git status                               # Check modified, staged, and untracked files
+git checkout -b <branch-name>            # Create and switch to a new branch
+git add <files>                          # Stage changes for the next commit
+git commit -m "message"                  # Commit staged changes with a message
+git push -u origin <branch-name>         # Push branch to remote and set upstream
+git pull origin master                   # Pull latest changes from master
+gh pr create --base master --head <br> --title "<t>" --body "<b>"  # Create a Pull Request via CLI
+gh pr merge <pr-url> --merge --delete-branch  # Merge PR and delete the feature branch
