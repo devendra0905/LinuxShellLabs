@@ -1,6 +1,7 @@
 # Linux Core Commands Reference
 
-## Navigation & Files
+NAVIGATION & FILES
+--------------------------------------------------------------------------------
 pwd                    # Print current working directory
 ls -la                 # List all files including hidden with permissions
 cd <dir>               # Change directory
@@ -8,21 +9,24 @@ cp -r <src> <dst>      # Copy file or directory recursively
 mv <src> <dst>         # Move or rename file/directory
 rm -rf <path>          # Remove directory/file forcefully (use carefully)
 
-## System Health & Resources
+SYSTEM HEALTH & RESOURCES
+--------------------------------------------------------------------------------
 uptime                 # System uptime and load average
 free -h                # Memory (RAM & Swap) usage in human-readable format
 df -h                  # Disk usage per mounted filesystem
 du -sh <dir>           # Total size of a directory
 top / htop             # Live CPU and memory process viewer
 
-## Users & Permissions
+USERS & PERMISSIONS
+--------------------------------------------------------------------------------
 id                     # Current user, UID, GID, and groups
 chmod 755 <file>       # rwxr-xr-x (standard for executable scripts)
 chmod 644 <file>       # rw-r--r-- (standard for text/config files)
 chmod 400 <key.pem>    # r-------- (required for SSH private keys)
 chown user:group <f>   # Change file owner and group
 
---- Disk Expansion & Cleanup (EC2 / XFS) ---
+DISK EXPANSION & CLEANUP (EC2 / XFS)
+--------------------------------------------------------------------------------
 lsblk                                   # List block devices and partition sizes
 sudo growpart /dev/nvme0n1 1            # Expand partition 1 to fill disk
 df -Th /                                # Check root filesystem type (xfs/ext4)
@@ -31,13 +35,29 @@ sudo resize2fs /dev/nvme0n1p1           # Grow ext4 root filesystem (if ext4)
 journalctl --vacuum-size=50M            # Trim systemd journal logs to 50MB
 dnf clean all                           # Clear DNF package cache
 
---- Services & Cron Monitoring ---
+SERVICES & CRON MONITORING
+--------------------------------------------------------------------------------
 systemctl --failed                      # List failed systemd units
 systemctl list-units --type=service --state=running
 crontab -l                              # View current user's cron jobs
 crontab -e                              # Edit current user's cron jobs
 
-[8] DOCKER & DOCKER COMPOSE
+*  *  *  *  *   <command>
+|  |  |  |  |
+|  |  |  |  +--- Day of week (0-7, where 0 and 7 = Sunday)
+|  |  |  +------ Month (1-12)
+|  |  +--------- Day of month (1-31)
+|  +------------ Hour (0-23)
++--------------- Minute (0-59)
+
+# COMMON EXAMPLES:
+*/5 * * * *  <command>   # Run every 5 minutes
+0 2 * * *    <command>   # Run daily at 2:00 AM
+0 0 * * 0    <command>   # Run every Sunday at midnight (12:00 AM)
+0 */6 * * *  <command>   # Run every 6 hours
+30 9 * * 1-5 <command>   # Run Monday to Friday at 9:30 AM
+
+DOCKER & DOCKER COMPOSE
 --------------------------------------------------------------------------------
 docker ps -a                             # List all containers (running and stopped)
 docker images                            # List locally available Docker images
@@ -50,7 +70,7 @@ docker compose logs -f                   # Follow logs for all compose services
 docker network ls                        # List Docker networks (bridge, host, overlay)
 docker volume ls                         # List Docker persistent volumes
 
-[9] KUBERNETES (KUBECTL) OPERATIONS
+KUBERNETES (KUBECTL) OPERATIONS
 --------------------------------------------------------------------------------
 kubectl get nodes -o wide                # List nodes with IPs, OS, kernel, and runtime
 kubectl get pods -A -o wide              # List pods across all namespaces with node placement
@@ -62,7 +82,7 @@ kubectl delete -f <manifest.yaml>        # Delete resources defined in a YAML ma
 kubectl rollout restart deploy <name>    # Trigger a rolling restart of a deployment
 kubectl get events --sort-by=.metadata.creationTimestamp  # View recent cluster events
 
-[10] NETWORKING & DEBUGGING
+NETWORKING & DEBUGGING
 --------------------------------------------------------------------------------
 ip a                                     # Show all network interfaces and IP addresses
 ss -tulnp                                # List listening TCP/UDP ports with process names
@@ -71,7 +91,7 @@ ping -c 4 <host>                         # Test basic connectivity with 4 ICMP p
 nc -zv <host> <port>                     # Check if a specific TCP port is open/reachable
 dig <domain> +short                      # Quick DNS lookup returning resolved IP(s)
 
-[11] LOG SEARCH, TEXT & ARCHIVES
+LOG SEARCH, TEXT & ARCHIVES
 --------------------------------------------------------------------------------
 grep -rn "pattern" <dir>                 # Recursively search text with line numbers
 tail -n 50 -f <file>                     # View last 50 lines and stream new lines live
@@ -81,7 +101,7 @@ tar -xzf backup.tar.gz -C <dest>         # Extract a tar.gz archive into destina
 which <cmd>                              # Show full executable path of a command
 ps aux | grep <name>                     # Find running processes matching a name
 
-[12] GIT & GITHUB CLI (PR WORKFLOW)
+GIT & GITHUB CLI (PR WORKFLOW)
 --------------------------------------------------------------------------------
 git status                               # Check modified, staged, and untracked files
 git checkout -b <branch-name>            # Create and switch to a new branch
