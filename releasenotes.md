@@ -6,6 +6,7 @@
 
 - Migrated `.github/workflows/shellcheck.yaml` to call the centralized reusable workflow from `CentralGitHubWorkflow`.
 - Added GitHub Actions CI workflow (`.github/workflows/shellcheck.yaml`) to automatically lint `scripts/*.sh` using ShellCheck.
+- Added `scripts/service-endpoint-check.sh` to check systemd service status, top memory-consuming processes, listening ports, recent journal logs, and HTTP endpoint health.
 
 ---
 
