@@ -1,5 +1,8 @@
 # LinuxShellLabs
 
+## 27 December 2026
+- Added Networking & Debugging, Log Search/Archives, and Git/GitHub CLI sections to `docs/linux-commands.txt` matching the existing clean format.
+
 ## 26 December 2026 (Update)
 - Updated `docs/linux-commands.txt` with a complete A-Z reference covering EC2 disk expansion, cleanup, systemd, cron, Docker, Docker Compose, Kubernetes, and Git/GH CLI commands.
 - Verified Kubernetes control-plane & worker node status and Launch Template EBS sizing plan.
