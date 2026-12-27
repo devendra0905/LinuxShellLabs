@@ -6,6 +6,7 @@
 
 - Added executable read-only user & SSH security audit script (`scripts/user-audit.sh`).
 - Verified Kubernetes control-plane & worker node status and Launch Template EBS sizing plan.
+- Added SSL/TLS certificate expiry checker script (`scripts/ssl-cert-check.sh`) with configurable port and warning threshold.
 - Added GitHub Actions CI workflow (`.github/workflows/shellcheck.yml`) to automatically lint `scripts/*.sh` using ShellCheck.
 - Added core Linux commands, Networking & Debugging, Log Search/Archives, and Git/GitHub CLI sections to `docs/linux-commands.txt` matching the existing clean format.
 - Updated `docs/linux-commands.txt` with a complete A-Z reference covering EC2 disk expansion, cleanup, systemd, cron, Docker, Docker Compose, Kubernetes, and Git/GH CLI commands.
