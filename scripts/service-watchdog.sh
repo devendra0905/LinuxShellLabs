@@ -61,7 +61,7 @@ RECOVERED_COUNT=0
 
 for svc in "${SERVICES[@]}"; do
   # Skip services that are not installed on this host
-  if ! systemctl list-unit-files "${svc}.service" --no-legend 2>/dev/null | grep -q "^${svc}\.service"; then
+  if ! grep -q "^${svc}\.service" < <(systemctl list-unit-files "${svc}.service" --no-legend 2>/dev/null); then
     log_msg "SKIP" "Service '${svc}' is not installed on this host."
     continue
   fi
