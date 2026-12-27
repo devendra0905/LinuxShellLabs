@@ -57,30 +57,23 @@ crontab -e                              # Edit current user's cron jobs
 0 */6 * * *  <command>   # Run every 6 hours
 30 9 * * 1-5 <command>   # Run Monday to Friday at 9:30 AM
 
-DOCKER & DOCKER COMPOSE
+LEVEL 5: TROUBLESHOOTING, SECURITY & LOG PARSING TOOLKIT
 --------------------------------------------------------------------------------
-docker ps -a                             # List all containers (running and stopped)
-docker images                            # List locally available Docker images
-docker logs -f <container>               # Stream live logs from a container
-docker exec -it <container> sh           # Open an interactive shell inside a running container
-docker compose up -d                     # Build and start all services in detached mode
-docker compose down                      # Stop and remove containers, networks created by compose
-docker compose ps                        # List status of services defined in docker-compose.yml
-docker compose logs -f                   # Follow logs for all compose services
-docker network ls                        # List Docker networks (bridge, host, overlay)
-docker volume ls                         # List Docker persistent volumes
+TEXT & LOG PROCESSING (grep, awk, sed)
+grep -rn "ERROR" /var/log/                      # Search recursively for ERROR in logs
+awk '{print $1}' access.log | sort | uniq -c | sort -nr | head -n 10  # Top 10 IPs from access log
+sed -i 's/old_value/new_value/g' config.conf    # In-place find and replace across a file
 
-KUBERNETES (KUBECTL) OPERATIONS
---------------------------------------------------------------------------------
-kubectl get nodes -o wide                # List nodes with IPs, OS, kernel, and runtime
-kubectl get pods -A -o wide              # List pods across all namespaces with node placement
-kubectl describe pod <pod-name>          # Inspect pod events, mounts, and scheduling details
-kubectl logs -f <pod-name>               # Stream live logs from a Kubernetes pod
-kubectl exec -it <pod-name> -- sh        # Open a shell inside a running pod container
-kubectl apply -f <manifest.yaml>         # Create or update resources from a YAML manifest
-kubectl delete -f <manifest.yaml>        # Delete resources defined in a YAML manifest
-kubectl rollout restart deploy <name>    # Trigger a rolling restart of a deployment
-kubectl get events --sort-by=.metadata.creationTimestamp  # View recent cluster events
+DISK & PERFOMANCE TRIAGE
+df -h                                           # Check filesystem disk usage
+du -sh /* 2>/dev/null | sort -hr | head -n 10   # Find top 10 largest directories
+lsof +L1                                        # Find deleted files still held open by processes
+uptime && free -h                               # Quick load average and memory snapshot
+
+SECURITY & LOGIN AUDITING
+last -n 10                                      # Show last 10 successful logins
+sudo lastb -n 10                                # Show last 10 failed login attempts
+sudo journalctl -u sshd --since "1 hour ago" | grep -i "failed"  # Recent failed SSH attempts
 
 NETWORKING & DEBUGGING
 --------------------------------------------------------------------------------
@@ -111,3 +104,28 @@ git push -u origin <branch-name>         # Push branch to remote and set upstrea
 git pull origin master                   # Pull latest changes from master
 gh pr create --base master --head <br> --title "<t>" --body "<b>"  # Create a Pull Request via CLI
 gh pr merge <pr-url> --merge --delete-branch  # Merge PR and delete the feature branch
+
+DOCKER & DOCKER COMPOSE
+--------------------------------------------------------------------------------
+docker ps -a                             # List all containers (running and stopped)
+docker images                            # List locally available Docker images
+docker logs -f <container>               # Stream live logs from a container
+docker exec -it <container> sh           # Open an interactive shell inside a running container
+docker compose up -d                     # Build and start all services in detached mode
+docker compose down                      # Stop and remove containers, networks created by compose
+docker compose ps                        # List status of services defined in docker-compose.yml
+docker compose logs -f                   # Follow logs for all compose services
+docker network ls                        # List Docker networks (bridge, host, overlay)
+docker volume ls                         # List Docker persistent volumes
+
+KUBERNETES (KUBECTL) OPERATIONS
+--------------------------------------------------------------------------------
+kubectl get nodes -o wide                # List nodes with IPs, OS, kernel, and runtime
+kubectl get pods -A -o wide              # List pods across all namespaces with node placement
+kubectl describe pod <pod-name>          # Inspect pod events, mounts, and scheduling details
+kubectl logs -f <pod-name>               # Stream live logs from a Kubernetes pod
+kubectl exec -it <pod-name> -- sh        # Open a shell inside a running pod container
+kubectl apply -f <manifest.yaml>         # Create or update resources from a YAML manifest
+kubectl delete -f <manifest.yaml>        # Delete resources defined in a YAML manifest
+kubectl rollout restart deploy <name>    # Trigger a rolling restart of a deployment
+kubectl get events --sort-by=.metadata.creationTimestamp  # View recent cluster events
