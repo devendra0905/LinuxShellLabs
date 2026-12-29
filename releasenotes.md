@@ -1,6 +1,6 @@
 # LinuxShellLabs
 
-# Release Notes
+## Release Notes
 
 **Date** - **28 December 2026**
 
