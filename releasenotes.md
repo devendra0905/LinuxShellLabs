@@ -8,7 +8,6 @@
 - Added `scripts/incident-triage.sh` for instant host incident snapshots covering load average, memory, disk usage, top CPU processes, deleted open files, and recent failed SSH attempts.
 
 ---
-
 **Date** - **27 December 2026**
 
 - Migrated `.github/workflows/shellcheck.yaml` to call the centralized reusable workflow from `CentralGitHubWorkflow`.
@@ -16,7 +15,6 @@
 - Added `scripts/service-endpoint-check.sh` to check systemd service status, top memory-consuming processes, listening ports, recent journal logs, and HTTP endpoint health.
 
 ---
-
 **Date** - **27 December 2026**
 
 - Added executable read-only user & SSH security audit script (`scripts/user-audit.sh`).
@@ -26,7 +24,6 @@
 - Updated `docs/linux-commands.txt` with a complete A-Z reference covering EC2 disk expansion, cleanup, systemd, cron, Docker, Docker Compose, Kubernetes, and Git/GH CLI commands.
 
 ---
-
 **Date** - **26 December 2026**
 
 - Initialized repository folder structure (`docs/`, `labs/level1/`, `scripts/`).
@@ -37,7 +34,6 @@
 - Added executable service watchdog script (`scripts/service-watchdog.sh`) with check-only default, `--restart` auto-recovery, and timestamped logging.
 
 ---
-
 **Date** - **26 December 2026**
 
 - Initialized repository with standardized template files and documentation.
@@ -45,5 +41,4 @@
 - Pre-configured centralized, reusable GitHub Actions workflows connected to `CentralGitHubWorkflow`.
 
 ---
-
 For any query, please contact: [singh.devops2107@gmail.com](mailto:singh.devops2107@gmail.com)
