@@ -2,6 +2,14 @@
 
 ## Release Notes
 
+**Date** - **30 December 2026**
+
+Repository Standardization & Documentation Sync
+- Renamed `docs/linux-commands.txt` to `docs/LinuxShellLabs-commands.txt` to follow repository-wide command file naming conventions.
+- Removed the empty `labs/level1/.gitkeep` placeholder directory.
+- Synced `README.md` with all 9 production scripts under `scripts/`, the centralized ShellCheck CI workflow, and the updated commands path.
+
+---
 **Date** - **28 December 2026**
 
 - Added Level 5 production troubleshooting, security auditing, and log-parsing cheat sheet (`grep`, `awk`, `sed`, `lsof`, `lastb`) to `docs/linux-commands.txt`.
