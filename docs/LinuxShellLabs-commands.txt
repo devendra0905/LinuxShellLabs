@@ -17,6 +17,19 @@ df -h                  # Disk usage per mounted filesystem
 du -sh <dir>           # Total size of a directory
 top / htop             # Live CPU and memory process viewer
 
+PROCESS MONITORING & SIGNALS
+--------------------------------------------------------------------------------
+ps aux --sort=-%cpu | head -n 10         # Top 10 CPU-consuming processes
+ps aux --sort=-%mem | head -n 10         # Top 10 memory-consuming processes
+top -b -n 1 | head -n 15                 # Batch mode snapshot of top processes
+pgrep -a <name>                          # Find PID and full command by process name
+kill -15 <pid>                           # Graceful stop (SIGTERM)
+kill -9 <pid>                            # Force kill (SIGKILL - last resort)
+pkill -f <pattern>                       # Kill processes matching a pattern
+free -m                                  # Memory usage in MB (RAM & Swap)
+nohup <cmd> > app.log 2>&1 &             # Run command in background surviving logout
+jobs -l                                  # List background jobs with PIDs
+
 USERS & PERMISSIONS
 --------------------------------------------------------------------------------
 id                     # Current user, UID, GID, and groups
@@ -57,7 +70,7 @@ crontab -e                              # Edit current user's cron jobs
 0 */6 * * *  <command>   # Run every 6 hours
 30 9 * * 1-5 <command>   # Run Monday to Friday at 9:30 AM
 
-LEVEL 5: TROUBLESHOOTING, SECURITY & LOG PARSING TOOLKIT
+TROUBLESHOOTING, SECURITY & LOG PARSING TOOLKIT
 --------------------------------------------------------------------------------
 TEXT & LOG PROCESSING (grep, awk, sed)
 grep -rn "ERROR" /var/log/                      # Search recursively for ERROR in logs
