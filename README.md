@@ -11,6 +11,7 @@ Linux system administration, shell scripting automation, and production troubles
   * `health-check.sh` — System health check (CPU, memory, disk, uptime)
   * `incident-triage.sh` — Instant host incident snapshot (load, memory, disk, top CPU, deleted open files, failed SSH logins)
   * `log-analyzer.sh` — Log parsing and error summary tool
+  * `process-check.sh` — Quick process, CPU, memory (MB), and root disk triage script
   * `service-endpoint-check.sh` — Systemd service status, listening ports, journal logs, and HTTP endpoint health check
   * `service-watchdog.sh` — Service availability watchdog with restart logic
   * `ssl-cert-check.sh` — TLS/SSL certificate expiry verification script
