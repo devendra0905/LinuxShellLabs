@@ -2,6 +2,12 @@
 
 ## Release Notes
 
+**Date** - **31 December 2026**
+
+- Added Level 3 process monitoring and signal commands (`ps`, `top`, `pgrep`, `kill`, `pkill`, `free -m`) to `docs/LinuxShellLabs-commands.txt`.
+- Added `scripts/process-check.sh` for quick CPU, memory, and disk triage snapshots.
+
+---
 **Date** - **30 December 2026**
 
 Repository Standardization & Documentation Sync
